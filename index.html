@@ -165,13 +165,9 @@
     /* =============================================
        RESPONSIVE NAV BREAKPOINTS
     ============================================= */
-    @media (max-width: 540px) {
+    @media (max-width: 768px) {
       .nav-links     { display: none; }
       .nav-hamburger { display: flex; }
-    }
-    @media (min-width: 541px) and (max-width: 768px) {
-      .nav-links { gap: 18px; }
-      .nav-links a { font-size: 13px; }
     }
 
     /* =============================================
@@ -452,6 +448,33 @@
     .project-card.expanded .project-detail { display: block; }
 
     /* =============================================
+       EXPERIENCE + ACHIEVEMENTS — date on the left, details on the right
+    ============================================= */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+    .exp-period { font-size: 12px; color: var(--text-muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+    .exp-role   { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+    .exp-org    { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+    .exp-desc   { font-size: 13px; color: var(--text-secondary); line-height: 1.75; text-align: justify; hyphens: auto; }
+    .exp-tags   { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .exp-tag {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    /* =============================================
        CONNECT SECTION
     ============================================= */
     .connect-email {
@@ -601,6 +624,7 @@
       .btn  { padding: 9px 18px; font-size: 13px; }
       .project-grid { grid-template-columns: 1fr; }
       .social-grid  { grid-template-columns: 1fr; }
+      .exp-item     { grid-template-columns: 1fr; gap: 6px; }
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
   </style>
@@ -619,6 +643,8 @@
       <!-- Desktop links -->
       <ul class="nav-links">
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
@@ -632,6 +658,8 @@
     <!-- Mobile dropdown menu -->
     <div class="nav-mobile" id="nav-mobile">
       <a href="#projects" onclick="closeMobileNav()">Projects</a>
+      <a href="#experience" onclick="closeMobileNav()">Experience</a>
+      <a href="#achievements" onclick="closeMobileNav()">Achievements</a>
       <a href="#writing"  onclick="closeMobileNav()">Writing</a>
       <a href="#connect"  onclick="closeMobileNav()">Connect</a>
     </div>
@@ -658,8 +686,11 @@
 
         <!-- ★ Edit this bio. Wrap words in <a href="..."> to make them links -->
         <p class="hero-bio fade-in">
-          A 2nd Year Electronics and Communication Engineering Student at IIITDM Kurnool.
+          A 3rd Year Electronics and Communication Engineering Student at IIITDM Kurnool.
           I am currently open for summer internships and projects related to Electronics and Embedded Systems.
+          I am passionate about designing and building efficient, real-world physical systems from the ground up.
+          My interests lie in solving complex engineering problems by seamlessly integrating hardware sensors,
+          low-level microcontroller firmware, and edge computing intelligence.
         </p>
 
         <div class="hero-cta fade-in">
@@ -736,6 +767,94 @@
           </div>
 
           <!-- ★ Add more projects here — copy the block above -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         EXPERIENCE
+         ★ Duplicate an .exp-item to add more roles
+    ================================================ -->
+    <section id="experience">
+      <div class="container">
+        <p class="section-label">Experience</p>
+        <div class="exp-list">
+
+          <div class="exp-item reveal">
+            <div class="exp-period">Jun 2026 — Aug 2026</div>
+            <div>
+              <div class="exp-role">Embedded Software Intern</div>
+              <div class="exp-org">KaleidEO Space Systems (SatSure Analytics India) · Bangalore, India</div>
+              <div class="exp-desc">
+                Worked on implementation and verification of SPI, Ethernet protocols, GTH transceivers and the
+                power-on sequence on the Zynq UltraScale+ ZU19EG development board (AMD Zynq SoC platform).
+                Developed, debugged and validated FPGA-based applications using Vitis and Vivado, Renode simulation,
+                and lab instruments (DSO, logic analyzers, multimeters).
+              </div>
+              <div class="exp-tags">
+                <span class="exp-tag">Zynq UltraScale+</span>
+                <span class="exp-tag">Vitis &amp; Vivado</span>
+                <span class="exp-tag">SPI / Ethernet</span>
+                <span class="exp-tag">Renode</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-period">Aug 2025 — Present</div>
+            <div>
+              <div class="exp-role">Domain In-charge of Embedded Systems</div>
+              <div class="exp-org">Electronix Club, IIITDM Kurnool · Kurnool, India</div>
+              <div class="exp-desc">
+                Organized and conducted technical workshops and events related to embedded systems and electronics.
+                Guided student teams in hands-on projects during club activities.
+              </div>
+              <div class="exp-tags">
+                <span class="exp-tag">Embedded Systems</span>
+                <span class="exp-tag">Workshops</span>
+                <span class="exp-tag">Mentoring</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         ACHIEVEMENTS
+         ★ Duplicate an .exp-item to add more achievements
+    ================================================ -->
+    <section id="achievements">
+      <div class="container">
+        <p class="section-label">Achievements</p>
+        <div class="exp-list">
+
+          <div class="exp-item reveal">
+            <div class="exp-period">Dec 2026</div>
+            <div>
+              <div class="exp-role">Winner, Atomic Hack India 2026</div>
+              <div class="exp-org">IIT Bombay &amp; Rosatom (JSC ETC GET)</div>
+              <div class="exp-desc">
+                Team Nucleus: Modelled a Zero-Sequence Directional Overcurrent Protection (ZDOP) scheme for hybrid
+                energy grids on the REPEAT VISION digital-twin platform; won among 25 finalist teams out of 160+
+                registered (1,600+ students).
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item reveal">
+            <div class="exp-period">May 2026</div>
+            <div>
+              <div class="exp-role">7th Place Worldwide, IEEE SPS Signal Processing Cup 2026</div>
+              <div class="exp-org">IEEE Signal Processing Society</div>
+              <div class="exp-desc">
+                Team A.S.P.I.R.E. IIITDMK: Ranked 7th of 33 international teams on real-time audio-visual zooming
+                for smartphones.
+              </div>
+            </div>
+          </div>
 
         </div>
       </div>
