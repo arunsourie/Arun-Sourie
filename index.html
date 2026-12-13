@@ -361,10 +361,13 @@
     }
     .post-body-inner p + p { margin-top: 12px; }
 
-    @media (max-width: 420px) {
+    /* Tablet + mobile: title, description, then date (chevron on the date line) */
+    @media (max-width: 1024px) {
       .post-desc { white-space: normal; }
-      .post-item { flex-wrap: wrap; }
+      .post-item { flex-wrap: wrap; row-gap: 8px; }
+      .post-text { flex-basis: 100%; }
       .post-date { flex: 1; padding-top: 0; }
+      .post-chevron { padding-top: 0; }
     }
 
     /* =============================================
@@ -575,6 +578,13 @@
       #hero   { padding-top: 80px; padding-bottom: 72px; }
       section { padding: 60px 0; }
     }
+    /* Tablet + mobile: location on its own line, dot level with the first line */
+    @media (max-width: 1024px) {
+      .hero-status { align-items: flex-start; }
+      .status-dot  { margin-top: calc((1.7em - 7px) / 2); }
+      .status-sep  { display: none; }
+      .status-loc  { display: block; }
+    }
     @media (min-width: 541px) and (max-width: 768px) {
       .project-grid,
       .social-grid  { grid-template-columns: 1fr; }
@@ -640,7 +650,7 @@
         <div class="hero-status fade-in">
           <span class="status-dot"></span>
           <!-- ★ Change: e.g. "Open to opportunities" | your city | current role -->
-          Available for Internships and Projects · Hyderabad, India
+          <span>Available for Internships and Projects<span class="status-sep"> · </span><span class="status-loc">Hyderabad, India</span></span>
         </div>
 
         <!-- ★ Change to your full name -->
